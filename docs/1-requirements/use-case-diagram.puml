@@ -1,0 +1,27 @@
+@startuml use-case-diagram
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Resident" as Resident
+actor "Manager" as Manager
+
+rectangle "DormLaundry" {
+  usecase "Browse Free Slots" as UC1
+  usecase "Book Machine" as UC2
+  usecase "Cancel Booking" as UC3
+  usecase "Use Booked Machine" as UC4
+  usecase "Close Machine for Repair" as UC5
+  usecase "Return Machine to Service" as UC6
+}
+
+actor "Messenger\nService" as Messenger <<system>>
+
+Resident -- UC1
+Resident -- UC2
+Resident -- UC3
+Resident -- UC4
+Manager -- UC5
+Manager -- UC6
+UC2 -- Messenger
+UC5 -- Messenger
+@enduml
